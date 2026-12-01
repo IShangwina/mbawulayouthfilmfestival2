@@ -21,8 +21,8 @@ menuToggle.addEventListener("click", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const hamburger = document.getElementById("hamburger");
-    const mobileMenu = document.getElementById("mobileMenu");
+    const hamburger = document.getElementById(".hamburger");
+    const mobileMenu = document.getElementById(".mobileMenu");
 
     if (!hamburger || !mobileMenu) return;
 
@@ -99,3 +99,34 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+
+/* ===========================
+    Slide show
+=========================== */
+
+
+/* ===========================
+   FILMS HERO SLIDESHOW
+=========================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const slides = document.querySelectorAll(
+        ".films-slideshow .slide"
+    );
+
+    if (slides.length <= 1) return;
+
+    let currentSlide = 0;
+
+    setInterval(() => {
+
+        slides[currentSlide].classList.remove("active");
+
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+
+    }, 4000);
+
+});

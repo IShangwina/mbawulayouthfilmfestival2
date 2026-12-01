@@ -2268,3 +2268,404 @@ body {
         transform: translateY(-9.5px) rotate(-45deg);
     }
 }
+
+
+/* ===========================
+   FILMS PAGE
+=========================== */
+
+.films-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* FILMS HERO */
+
+.films-hero {
+    min-height: 580px;
+    padding: 70px 8%;
+    background: var(--mbawula-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.films-hero-content {
+    flex: 1;
+    max-width: 650px;
+}
+
+.films-eyebrow,
+.section-label {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.films-hero h1 {
+    font-family: 'ZilapFontTeamDemoUrban', 'Arial Narrow', sans-serif;
+    font-size: clamp(65px, 9vw, 115px);
+    line-height: 0.95;
+    color: var(--mbawula-black);
+    margin: 20px 0;
+}
+
+.films-intro {
+    max-width: 520px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.films-button {
+    display: inline-block;
+    padding: 15px 25px;
+    background: var(--mbawula-black);
+    color: var(--mbawula-white);
+    text-decoration: none;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+}
+
+.films-button:hover {
+    background: var(--mbawula-red);
+    transform: translateY(-3px);
+}
+
+.films-hero-artwork {
+    flex: 1;
+    max-width: 430px;
+}
+
+.films-hero-artwork img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* INTRODUCTION */
+
+.films-introduction {
+    padding: 100px 20px;
+    text-align: center;
+    background: var(--mbawula-orange);
+}
+
+.films-introduction h2 {
+    font-family: 'ZilapFontTeamDemoUrban', 'Arial Narrow', sans-serif;
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.05;
+    margin: 20px 0;
+}
+
+.films-introduction > p:last-child {
+    max-width: 750px;
+    margin: 0 auto;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+
+/* FEATURED FILMS */
+
+.featured-films {
+    padding: 100px 8%;
+    background: var(--mbawula-white);
+}
+
+.films-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+    margin-bottom: 45px;
+}
+
+.films-section-heading h2 {
+    font-family: 'ZilapFontTeamDemoUrban', 'Arial Narrow', sans-serif;
+    font-size: clamp(45px, 6vw, 75px);
+    margin-top: 10px;
+}
+
+.films-section-heading > p {
+    max-width: 350px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.films-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.film-card {
+    background: var(--mbawula-white);
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    transition: 0.3s ease;
+}
+
+.film-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.film-poster {
+    width: 100%;
+    height: 390px;
+    position: relative;
+    overflow: hidden;
+    background: var(--mbawula-orange);
+}
+
+.film-poster img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.film-category {
+    position: absolute;
+    left: 15px;
+    bottom: 15px;
+    padding: 8px 12px;
+    background: var(--mbawula-yellow);
+    color: var(--mbawula-black);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.film-card-content {
+    padding: 25px;
+}
+
+.film-number {
+    color: var(--mbawula-orange-dark);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.film-card-content h3 {
+    font-family: 'ZilapFontTeamDemoUrban', 'Arial Narrow', sans-serif;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.film-card-content > p:not(.film-number) {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.film-details {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.15);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 11px;
+}
+
+.films-note {
+    margin-top: 35px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+
+/* FESTIVAL THEME */
+
+.films-theme {
+    padding: 100px 8%;
+    background: var(--mbawula-dark);
+    color: var(--mbawula-white);
+    text-align: center;
+}
+
+.films-theme .section-label {
+    color: var(--mbawula-yellow);
+}
+
+.films-theme h2 {
+    color: var(--mbawula-yellow);
+    font-family: 'ZilapFontTeamDemoUrban', 'Arial Narrow', sans-serif;
+    font-size: clamp(55px, 8vw, 100px);
+    margin: 20px 0 5px;
+}
+
+.films-theme h3 {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: clamp(17px, 2.5vw, 25px);
+    margin-bottom: 25px;
+}
+
+.films-theme-content > p:last-child {
+    max-width: 700px;
+    margin: 0 auto;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* CALL TO ACTION */
+
+.films-cta {
+    padding: 100px 20px;
+    background: var(--mbawula-red);
+    color: var(--mbawula-white);
+    text-align: center;
+}
+
+.films-cta h2 {
+    font-family: 'ZilapFontTeamDemoUrban', 'Arial Narrow', sans-serif;
+    font-size: clamp(45px, 7vw, 75px);
+    margin: 15px 0;
+}
+
+.films-cta > p:not(.section-label):not(.films-event-details) {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.films-cta .films-button {
+    background: var(--mbawula-yellow);
+    color: var(--mbawula-black);
+}
+
+.films-cta .films-button:hover {
+    background: var(--mbawula-white);
+}
+
+.films-event-details {
+    margin-top: 30px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.films-event-details span {
+    margin: 0 10px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .films-hero {
+        padding: 60px 6%;
+    }
+
+    .films-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .film-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 500px;
+        width: 100%;
+        justify-self: center;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .films-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .films-hero-content {
+        width: 100%;
+    }
+
+    .films-hero-artwork {
+    flex: 1;
+    width: 100%;
+    max-width: 430px;
+}
+
+    .films-introduction {
+        padding: 70px 7%;
+    }
+
+    .featured-films {
+        padding: 70px 7%;
+    }
+
+    .films-section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .films-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .film-card:last-child {
+        grid-column: auto;
+        max-width: none;
+    }
+
+    .film-poster {
+        height: 420px;
+    }
+
+    .films-theme,
+    .films-cta {
+        padding: 75px 7%;
+    }
+
+    .films-event-details {
+        line-height: 2;
+    }
+
+}
+
+
+.films-slideshow {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.films-slideshow .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    opacity: 0;
+    transition: opacity 1.2s;
+}
+
+.films-slideshow .slide.active {
+    opacity: 1;
+}
