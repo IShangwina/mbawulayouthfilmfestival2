@@ -1,19 +1,4 @@
-/* ===========================
-    Navigation Menu Toggle
-=========================== */
 
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navmenu");
-
-menuToggle.addEventListener("click", () => {
-    const isOpen = navMenu.classList.toggle("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation" : "Open navigation"
-    );
-});
 
 // ============================
 // MOBILE NAVIGATION MENU
@@ -21,24 +6,31 @@ menuToggle.addEventListener("click", () => {
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const hamburger = document.getElementById(".hamburger");
-    const mobileMenu = document.getElementById(".mobileMenu");
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navmenu");
 
-    if (!hamburger || !mobileMenu) return;
+    if (!menuToggle || !navMenu) return;
 
-    hamburger.addEventListener("click", () => {
+    menuToggle.addEventListener("click", () => {
 
-        hamburger.classList.toggle("active");
-        mobileMenu.classList.toggle("active");
+        const isOpen = navMenu.classList.toggle("active");
+
+        menuToggle.classList.toggle("active", isOpen);
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
+        );
 
     });
 
 });
 
 /* ===========================
-    Countdown Timer
+   COUNTDOWN TIMER
 =========================== */
-
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -55,44 +47,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const statusElement = countdown.parentElement.querySelector("[data-status]");
 
-        // Check whether the date is valid
-        if (Number.isNaN(targetDate)) {
-            statusElement.textContent = "Date to be announced.";
+        if (
+            !daysElement ||
+            !hoursElement ||
+            !minutesElement ||
+            !secondsElement
+        ) {
+            return;
+        }
+
+        if (isNaN(targetDate)) {
+            if (statusElement) {
+                statusElement.textContent = "Invalid countdown date.";
+            }
             return;
         }
 
         function updateCountdown() {
 
             const now = new Date().getTime();
-            const difference = targetDate - now;
+            const distance = targetDate - now;
 
-            if (difference <= 0) {
+            if (distance <= 0) {
 
                 daysElement.textContent = "00";
                 hoursElement.textContent = "00";
                 minutesElement.textContent = "00";
                 secondsElement.textContent = "00";
 
-                statusElement.textContent = "The event has started!";
+                if (statusElement) {
+                    statusElement.textContent = "The screening has started or is now over.";
+                }
 
                 clearInterval(timer);
                 return;
             }
 
-            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-            const minutes = Math.floor((difference / (1000 * 60)) % 60);
-            const seconds = Math.floor((difference / 1000) % 60);
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
             daysElement.textContent = String(days).padStart(2, "0");
             hoursElement.textContent = String(hours).padStart(2, "0");
             minutesElement.textContent = String(minutes).padStart(2, "0");
             secondsElement.textContent = String(seconds).padStart(2, "0");
+
         }
+
+        let timer;
 
         updateCountdown();
 
-        const timer = setInterval(updateCountdown, 1000);
+        timer = setInterval(updateCountdown, 1000);
 
     });
 

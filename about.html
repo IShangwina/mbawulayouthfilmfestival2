@@ -16,40 +16,43 @@
 <body class="about-page">
 
     <!-- NAVIGATION -->
+<header class="navbar">
 
-    <header class="navbar">
+    <!-- LOGO -->
+    <a href="index.html" class="nav-logo">
+        <img src="Assets/Images/Mbawula Logo-05.png"
+             alt="Mbawula Youth Film Festival">
+    </a>
 
-        <a href="index.html" class="nav-logo">
-            <img
-                src="Assets/Images/Mbawula Logo-05.png"
-                alt="Mbawula Youth Film Festival"
-            >
-        </a>
-
-        <button
-            class="menu-toggle"
-            id="menuToggle"
+    <!-- HAMBURGER BUTTON -->
+    <button class="menu-toggle" id="menuToggle"
             type="button"
             aria-label="Open navigation"
             aria-controls="navmenu"
-            aria-expanded="false"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+            aria-expanded="false">
 
-        <nav class="nav-menu" id="navmenu" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="films.html">Films</a>
-            <a href="404.html">Gallery</a>
-            <a href="404.html">News</a>
-            <a href="404.html">Programme</a>
-            <a href="contact.html">Contact</a>
-        </nav>
+        <span></span>
+        <span></span>
+        <span></span>
 
-    </header>
+    </button>
+
+    <!-- NAVIGATION LINKS -->
+    <nav class="nav-menu" id="navmenu">
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="films.html">Films</a></li>
+            <li><a href="404.html">Gallery</a></li>
+            <li><a href="404.html">News</a></li>
+            <li><a href="festival.html">Programme</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+    </nav>
+
+</header>
 
 
     <main>
@@ -356,7 +359,7 @@
 
     <!-- JAVASCRIPT -->
 
-    <script src="Assets/JS/script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>

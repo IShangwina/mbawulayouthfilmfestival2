@@ -82,63 +82,163 @@ a {
 */
 .navbar {
     width: 100%;
-    min-height: 85px;
-    padding: 15px 7%;
+    min-height: 110px;
+    padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 30px;
-    background: var(--mbawula-black);
-    color: var(--mbawula-white);
     position: relative;
-    z-index: 100;
+    z-index: 1000;
+    background: var(--mbawula-black);
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .nav-logo img {
+    display: block;
     width: 150px;
     height: auto;
+    object-fit: contain;
 }
+
 
 .nav-menu {
     display: flex;
     align-items: center;
+}
+
+.nav-menu ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
     justify-content: flex-end;
-    flex-wrap: wrap;
     gap: 28px;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-menu li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
 .nav-menu a {
+    display: block;
     color: var(--mbawula-white);
+    text-decoration: none;
+    font-family: 'Montserrat', Arial, sans-serif;
     font-size: 14px;
-    transition: color 0.25s ease;
+    font-weight: 600;
+    transition: color 0.3s ease;
 }
 
-.nav-menu a:hover,
-.nav-menu a.active {
+.nav-menu a:hover {
     color: var(--mbawula-yellow);
 }
 
+/* HAMBURGER */
+
 .menu-toggle {
     display: none;
-    width: 42px;
-    height: 42px;
-    padding: 9px;
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 3px;
-    background: transparent;
-    cursor: pointer;
     flex-direction: column;
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
 }
 
 .menu-toggle span {
     display: block;
-    width: 100%;
-    height: 2px;
-    background: var(--mbawula-yellow);
+    width: 30px;
+    height: 3px;
+    background: var(--mbawula-white);
+    border-radius: 3px;
+    transition: 0.3s ease;
 }
 
+
+/* MOBILE NAVIGATION */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        min-height: 85px;
+        padding: 15px 6%;
+    }
+
+    .nav-logo img {
+        width: 120px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        z-index: 1002;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--mbawula-yellow);
+        padding: 15px 0;
+        box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-menu ul {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .nav-menu li {
+        width: 100%;
+    }
+
+    .nav-menu a {
+        color: var(--mbawula-white);
+        text-align: center;
+        padding: 15px;
+    }
+
+    .nav-menu a:hover {
+        color: var(--mbawula-red);
+    }
+
+    .menu-toggle span {
+        background: var(--mbawula-white);
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+        transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+        transform: translateY(-9px) rotate(-45deg);
+    }
+
+}
 /* 3. HOME PAGE: HERO */
 .hero {
     width: 100%;
@@ -146,7 +246,7 @@ a {
     background: linear-gradient(to bottom,
             var(--mbawula-yellow) 0%,
             var(--mbawula-yellow) 85%,
-            var(--mbawula-orange) 100%
+            var(--mbawula-white) 100%
         );
     display: flex;
     justify-content: center;
@@ -1856,7 +1956,6 @@ body {
 
 .construction-label {
     margin-bottom: 25px;
-
     font-size: 0.85rem;
     font-weight: 800;
     letter-spacing: 3px;
@@ -1865,7 +1964,7 @@ body {
 .construction-content h1 {
     font-family: 'ZilapFontTeamDemoUrban',
                  'Arial Narrow', sans-serif;
-
+    color: var(--mbawula-black);
     font-size: clamp(3.5rem, 8vw, 7rem);
     line-height: 0.95;
     text-transform: uppercase;
@@ -2668,4 +2767,128 @@ body {
 
 .films-slideshow .slide.active {
     opacity: 1;
+}
+
+
+
+/* ===========================
+   LIBRARY SCREENING COUNTDOWN
+=========================== */
+
+.library-screening {
+    width: 100%;
+    padding: 90px 8%;
+    background: var(--mbawula-white);
+    text-align: center;
+}
+
+.library-screening-content {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.library-screening .section-label {
+    color: var(--mbawula-red);
+}
+
+.library-screening h2 {
+    font-family: 'ZilapFontTeamDemoUrban', 'Arial Narrow', sans-serif;
+    font-size: clamp(40px, 6vw, 75px);
+    line-height: 1;
+    margin: 20px 0;
+    color: var(--mbawula-black);
+}
+
+.library-screening-description {
+    max-width: 650px;
+    margin: 0 auto 40px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.library-screening-countdown {
+    margin: 35px auto;
+}
+
+.library-screening-countdown .countdown-timer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.library-screening-countdown .countdown-unit {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 110px;
+    min-height: 110px;
+    padding: 15px;
+    background: var(--mbawula-yellow);
+    border: 2px solid var(--mbawula-black);
+}
+
+.library-screening-countdown .countdown-unit span {
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 35px;
+    font-weight: 800;
+    color: var(--mbawula-black);
+}
+
+.library-screening-countdown .countdown-unit small {
+    margin-top: 5px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.library-screening-countdown [data-status] {
+    margin-top: 20px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.library-screening-details {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+    margin-top: 35px;
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 12px;
+}
+
+.library-screening-details p {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+
+    .library-screening {
+        padding: 70px 6%;
+    }
+
+    .library-screening-countdown .countdown-timer {
+        gap: 8px;
+    }
+
+    .library-screening-countdown .countdown-unit {
+        min-width: 75px;
+        min-height: 85px;
+        padding: 10px;
+    }
+
+    .library-screening-countdown .countdown-unit span {
+        font-size: 25px;
+    }
+
+    .library-screening-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+
 }
