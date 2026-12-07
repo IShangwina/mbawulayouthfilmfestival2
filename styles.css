@@ -294,7 +294,7 @@ a {
     background: linear-gradient(to bottom,
             var(--mbawula-yellow) 0%,
             var(--mbawula-yellow) 85%,
-            var(--mbawula-orange) 100%
+            var(--mbawula-white) 100%
         );
     display: flex;
     justify-content: center;
@@ -3397,3 +3397,344 @@ body {
     }
 
 }
+
+
+
+/* ===========================
+   OPENING NIGHT
+=========================== */
+
+.opening-night {
+    background: var(--mbawula-white);
+    color: var(--mbawula-black);
+    padding: 100px 7%;
+}
+
+.opening-night-container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.opening-night-heading {
+    margin-bottom: 55px;
+}
+
+.opening-night-heading .section-label {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.opening-night-heading h2 {
+    font-family: 'ZilapFontTeamDemoUrban', Arial, sans-serif;
+    font-size: clamp(45px, 7vw, 85px);
+    margin: 10px 0;
+}
+
+.opening-night-heading > p:last-child {
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.opening-night-content {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.opening-night-tag {
+    display: inline-block;
+    background: var(--mbawula-black);
+    color: var(--mbawula-yellow);
+    padding: 9px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.opening-night-info h3 {
+    font-family: 'ZilapFontTeamDemoUrban', Arial, sans-serif;
+    font-size: clamp(45px, 6vw, 75px);
+    line-height: 0.95;
+    margin: 25px 0;
+}
+
+.opening-night-info > p {
+    max-width: 480px;
+    line-height: 1.8;
+}
+
+.opening-night-meta {
+    display: grid;
+    gap: 18px;
+    margin: 35px 0;
+}
+
+.opening-night-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.opening-night-meta span,
+.modal-film-meta span {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.opening-night-meta strong {
+    font-size: 15px;
+}
+
+/* Countdown */
+
+.opening-countdown {
+    background: var(--mbawula-black);
+    color: var(--mbawula-white);
+    padding: 22px;
+    max-width: 470px;
+}
+
+.opening-countdown > p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.countdown-units {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.countdown-unit span {
+    font-size: clamp(22px, 4vw, 35px);
+    font-weight: 800;
+}
+
+.countdown-unit small {
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.opening-countdown [data-status] {
+    color: #cccccc;
+    font-size: 11px;
+}
+
+/* Poster */
+
+.opening-night-poster {
+    width: 100%;
+    max-width: 440px;
+    justify-self: end;
+}
+
+.poster-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.poster-trigger img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.poster-trigger:hover img,
+.poster-trigger:focus-visible img {
+    transform: scale(1.035);
+}
+
+.poster-hover-bubble {
+    position: absolute;
+    bottom: 25px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--mbawula-white);
+    color: var(--mbawula-black);
+    padding: 13px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s ease;
+}
+
+.poster-trigger:hover .poster-hover-bubble,
+.poster-trigger:focus-visible .poster-hover-bubble {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.poster-arrow {
+    font-size: 17px;
+}
+
+/* ===========================
+   OPENING NIGHT MODAL
+=========================== */
+
+.opening-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.opening-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.opening-modal-content {
+    position: relative;
+    background: var(--mbawula-white);
+    color: var(--mbawula-black);
+    width: 100%;
+    max-width: 950px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 50px;
+    transform: translateY(20px);
+    transition: 0.3s ease;
+}
+
+.opening-modal.active .opening-modal-content {
+    transform: translateY(0);
+}
+
+.opening-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: transparent;
+    font-size: 35px;
+    cursor: pointer;
+    color: var(--mbawula-black);
+}
+
+.opening-modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.modal-film-details h2 {
+    font-family: 'ZilapFontTeamDemoUrban', Arial, sans-serif;
+    font-size: clamp(35px, 5vw, 55px);
+    margin: 25px 0;
+}
+
+.modal-film-description {
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.modal-film-meta {
+    display: grid;
+    gap: 20px;
+}
+
+.modal-film-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.modal-film-meta strong {
+    font-size: 14px;
+}
+
+.modal-map-section h3 {
+    font-size: 16px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+.modal-map-section iframe {
+    display: block;
+}
+
+.map-directions {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 14px 20px;
+    background: var(--mbawula-black);
+    color: var(--mbawula-white);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .opening-night {
+        padding: 70px 6%;
+    }
+
+    .opening-night-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .opening-night-poster {
+        max-width: 100%;
+        justify-self: center;
+    }
+
+    .poster-hover-bubble {
+        opacity: 1;
+        transform: none;
+    }
+
+    .opening-modal {
+        padding: 12px;
+    }
+
+    .opening-modal-content {
+        padding: 45px 22px 25px;
+    }
+
+    .opening-modal-body {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .countdown-units {
+        gap: 5px;
+    }
+}
+
+

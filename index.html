@@ -86,76 +86,213 @@
         </section>
 
 
-        <!-- AGGREY KLAASTE LIBRARY SCREENING COUNTDOWN -->
-        <section class="library-screening">
+        
+<!-- ===========================
+     OPENING NIGHT SECTION
+=========================== -->
 
-            <div class="library-screening-content">
+<section class="opening-night" id="opening-night">
 
-                <p class="section-label">UPCOMING SCREENING</p>
+    <div class="opening-night-container">
 
-                <h2>Aggrey Klaaste Library</h2>
-                <h3 style="font-family: 'Montserrat-Regular', sans-serif;">4 December 2026</h3>
+        <!-- Section Heading -->
+        <div class="opening-night-heading">
+            <p class="section-label">MBAWULA YOUTH FILM FESTIVAL 2026</p>
+            <h2>OPENING NIGHT</h2>
+            <p>
+                One evening of cinema, culture and imagination.
+            </p>
+        </div>
 
-                <p class="library-screening-description">
-                    Join us for a special Mbawula Youth Film Festival
-                    screening at Aggrey Klaaste Library.
+        <div class="opening-night-content">
+
+            <!-- Event Information -->
+            <div class="opening-night-info">
+
+                <span class="opening-night-tag">THE FESTIVAL BEGINS</span>
+
+                <h3>LANGUAGE<br>OF MY SOUL</h3>
+
+                <p>
+                    Join us as we open the Mbawula Youth Film Festival
+                    2026 with a special film screening celebrating
+                    South African storytelling.
                 </p>
 
-                <div class="library-screening-countdown">
+                <div class="opening-night-meta">
+                    <div>
+                        <span>DATE</span>
+                        <strong>09 December 2026</strong>
+                    </div>
 
-                    <div class="countdown-timer"
-                         data-countdown
-                         data-date="2026-12-04T12:00:00+02:00">
+                    <div>
+                        <span>TIME</span>
+                        <strong>17:00</strong>
+                    </div>
+
+                    <div>
+                        <span>VENUE</span>
+                        <strong>Northern Cape Theatre, Kimberley</strong>
+                    </div>
+                </div>
+
+                <!-- Countdown -->
+                <div class="opening-countdown"
+                     data-countdown
+                     data-date="2026-12-09T17:00:00+02:00">
+
+                    <p>COUNTDOWN TO OPENING NIGHT</p>
+
+                    <div class="countdown-units">
 
                         <div class="countdown-unit">
                             <span data-days>00</span>
-                            <small>Days</small>
+                            <small>DAYS</small>
                         </div>
 
                         <div class="countdown-unit">
                             <span data-hours>00</span>
-                            <small>Hours</small>
+                            <small>HOURS</small>
                         </div>
 
                         <div class="countdown-unit">
                             <span data-minutes>00</span>
-                            <small>Minutes</small>
+                            <small>MINUTES</small>
                         </div>
 
                         <div class="countdown-unit">
                             <span data-seconds>00</span>
-                            <small>Seconds</small>
+                            <small>SECONDS</small>
                         </div>
 
                     </div>
 
-                    <p data-status>
-                        Counting down to the screening.
-                    </p>
-
-                </div>
-
-                <div class="library-screening-details">
-
-                    <p>
-                        <strong>DATE:</strong> 4 December 2026
-                    </p>
-
-                    <p>
-                        <strong>TIME:</strong> 12:00 PM
-                    </p>
-
-                    
-                    <p>
-                        <strong>LOCATION:</strong> Kimberley, Greenpoint, Northern Cape
-                    </p>
+                    <small data-status>
+                        Counting down to Opening Night.
+                    </small>
 
                 </div>
 
             </div>
 
-        </section>
+            <!-- Interactive Film Poster -->
+            <div class="opening-night-poster">
 
+                <button class="poster-trigger"
+                        id="openingPoster"
+                        type="button"
+                        aria-label="View Opening Night film details">
+
+                    <img
+                        src="Assets/Film/language-of-my-soul.jpg"
+                        alt="Opening Night featured film poster">
+
+                    <span class="poster-hover-bubble">
+                        <span>View film details</span>
+                        <span class="poster-arrow">↗</span>
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ===========================
+     OPENING NIGHT MODAL
+=========================== -->
+
+<section class="opening-modal" id="openingModal"
+     aria-hidden="true">
+
+    <div class="opening-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="openingFilmTitle">
+
+        <button class="opening-modal-close"
+                id="closeOpeningModal"
+                type="button"
+                aria-label="Close film details">
+            &times;
+        </button>
+
+        <div class="opening-modal-body">
+
+            <!-- Film Information -->
+            <div class="modal-film-details">
+
+                <span class="opening-night-tag">
+                    OPENING NIGHT FILM
+                </span>
+
+                <h2 id="openingFilmTitle">LANGUAGE OF MY SOUL</h2>
+
+                <p class="modal-film-description">
+                    Directed by Gregory Molale, the film celebrates Katrina Esau, an African elder who revived N|uu—a language she abandoned at age 17 in 1950 during a period of violent persecution against the San people. After living as an Afrikaans-speaking Coloured person until 1996, the now-nineties Ouma Katrina, as the last living fluent N|uu speaker, works with her granddaughter Claudia and student David Van Wyk to pass on the language while facing fading memory, family strain, and the lingering impacts of imperialism and democracy.
+                </p>
+
+                <div class="modal-film-meta">
+
+                    <div>
+                        <span>SCREENING DATE</span>
+                        <strong>09 December 2026</strong>
+                    </div>
+
+                    <div>
+                        <span>SCREENING TIME</span>
+                        <strong>17:00</strong>
+                    </div>
+
+                    <div>
+                        <span>VENUE</span>
+                        <strong>Northern Cape Theatre, Kimberley</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Venue Map -->
+            <div class="modal-map-section">
+
+                <h3>FIND THE VENUE</h3>
+
+                <iframe
+                    src="https://www.google.com/maps?q=Northern+Cape+Theatre+Kimberley+South+Africa&output=embed"
+                    width="100%"
+                    height="300"
+                    style="border:0;"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Map showing Northern Cape Theatre">
+                </iframe>
+
+                <a
+                    href="https://www.google.com/maps/search/?api=1&query=Northern+Cape+Theatre+Kimberley+South+Africa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="map-directions">
+                    GET DIRECTIONS ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===========================
+     END OPENING NIGHT MODAL   
+=========================== -->
 
         <!-- FESTIVAL INTRODUCTION -->
         <section class="introduction">
